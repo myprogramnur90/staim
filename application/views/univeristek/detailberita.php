@@ -8,14 +8,14 @@
         <div class="col-md-8">
                      
 <div class="single-left">
-                <div class="single-info  left-offset">
+                <div class="single-info">
     <span class="label"><a href="#"><?php echo"$rows[nama_kategori]"; ?></a></span>   <span class="date">  <?php echo tgl_indo($rows['tanggal']).""; ?> </span>
     <div class="post-view">
         <span class="icon-wrap"><i class="fa fa-eye"></i></span>
         <span class="text-wrap">By <?php echo"$rows[nama_lengkap]"; ?> </span>
     </div>
 </div>
-<h2 class="single-title  left-offset"><?php echo"$rows[judul]"; ?></h2>
+<h2 class="single-title"><?php echo"$rows[judul]"; ?></h2>
  <?php 
                                     if (trim($rows['gambar'])!=''){
                                         echo "
