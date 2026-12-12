@@ -167,13 +167,18 @@
                             <?php
                             $video = $this->model_utama->view_ordering_limit('video', 'id_video', 'DESC', 0, 2);
                             foreach ($video->result_array() as $v) {
-                                ?>
-                                <div class="col-md-6 mb-3 mb-md-0">
-                                    <div class="staim-video-wrap">
-                                        <iframe width="100%" height="230" src="<?php echo $v['youtube']; ?>" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope" allowfullscreen style="display:block;"></iframe>
+                                $yt_url = trim($v['youtube']);
+                                if (preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/', $yt_url, $m)) {
+                                    $yt_embed = 'https://www.youtube.com/embed/' . $m[1];
+                                    ?>
+                                    <div class="col-md-6 mb-3 mb-md-0">
+                                        <div class="staim-video-wrap">
+                                            <iframe width="100%" height="230" src="<?php echo $yt_embed; ?>" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope" allowfullscreen style="display:block;"></iframe>
+                                        </div>
                                     </div>
-                                </div>
-                            <?php } ?>
+                                    <?php
+                                }
+                            } ?>
                         </div>
                     </div>
                 </div>

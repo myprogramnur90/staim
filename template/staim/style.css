@@ -11,7 +11,7 @@ License URL: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: simple, minimal, tumblr, readibility, responsive
 Text Domain: read
 */
-@import url('../../../../fonts.googleapis.com/css_4f0151e7.css');
+/* Google Fonts loaded in staim-modern.css */
 
 /* Show it is fixed to the top */
 body {

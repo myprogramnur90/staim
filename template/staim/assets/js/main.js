@@ -87,41 +87,4 @@ jQuery(document).ready(function($) {
 	        }, 1000);
 	    }
 	});
-    $("#youmax").youmax({
-        apiKey:"AIzaSyCEsGfCah5Wr705mdeG1RyHehoG7pA59HA",
-        vimeoAccessToken:"",
-        clientId:"UC1G4oJDLuvPmgHBpvNraluA",
-        channel:"https://www.youtube.com/channel/UC1G4oJDLuvPmgHBpvNraluA",
-        youtube_channel_uploads:[
-           {
-             name:"Uploads",
-             url:"https://www.youtube.com/channel/UC1G4oJDLuvPmgHBpvNraluA",
-             selected:true
-           },
-        ],
-        skin:"",
-        hideHeader:true,
-        hideNavigation:true,
-        hideComments:true,
-        maxResults:1,
-     });
-    $("#youmax2").youmax({
-        apiKey:"AIzaSyCTN0PImPq1J2C-r29I4ZAAePgfKXjiyLg",
-        vimeoAccessToken:"",
-        clientId:"UC-92r-UpkaRfa4kA69EyLzg",
-        channel:"https://www.youtube.com/channel/UC-92r-UpkaRfa4kA69EyLzg",
-        youtube_channel_uploads:[
-           {
-             name:"Uploads",
-             url:"https://www.youtube.com/channel/UC-92r-UpkaRfa4kA69EyLzg",
-             selected:true
-           },
-        ],
-        skin:"",
-        hideHeader:true,
-        hideNavigation:true,
-        hideComments:true,
-        maxResults:1,
-     });
-
 });
