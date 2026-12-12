@@ -224,7 +224,6 @@ a {
   border: 1px solid var(--staim-border);
   box-shadow: var(--staim-shadow);
   padding: 22px;
-  height: 100%;
 }
 
 .staim-section-head {
@@ -512,6 +511,15 @@ a {
 }
 
 /* ---------- Category Highlight Carousel ---------- */
+#galeri-slider {
+  padding: 0 !important;
+  height: auto !important;
+}
+
+#galeri-slider .swiper-slide {
+  height: auto !important;
+}
+
 .staim-cat-slide {
   border-radius: 12px;
   overflow: hidden;
@@ -523,8 +531,9 @@ a {
 
 .staim-cat-slide img {
   width: 100%;
-  height: 165px;
+  height: 220px;
   object-fit: cover;
+  display: block;
 }
 
 .staim-cat-slide-title {

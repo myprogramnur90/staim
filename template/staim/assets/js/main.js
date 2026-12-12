@@ -31,17 +31,19 @@ jQuery(document).ready(function($) {
 	});;
 	// highlight.update(true);
 	var galeri = new Swiper('#galeri-slider', {
-	  	slidesPerView: 'auto',
-	  	spaceBetween: 24,
+	  	slidesPerView: 2,
+	  	spaceBetween: 16,
 	  	loop: true,
+	  	breakpoints: {
+	  		767: {
+	  			slidesPerView: 1,
+	  			spaceBetween: 12,
+	  		}
+	  	},
 	  	navigation: {
-	        nextEl: '.galeri-prev',
-	        prevEl: '.galeri-next',
+	        nextEl: '.galeri-next',
+	        prevEl: '.galeri-prev',
 		},
-	  	// pagination: {
-	   //  	el: '.swiper-pagination',
-	   //  	clickable: true,
-	  	// },
 	});
     if ($('#galeri').hasClass('row')) {
 	    $('#galeri').magnificPopup({
