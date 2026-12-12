@@ -170,7 +170,7 @@
                                 ?>
                                 <div class="col-md-6 mb-3 mb-md-0">
                                     <div class="staim-video-wrap">
-                                        <iframe width="100%" height="230" src="<?php echo $v['youtube']; ?>" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
+                                        <iframe width="100%" height="230" src="<?php echo $v['youtube']; ?>" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope" allowfullscreen style="display:block;"></iframe>
                                     </div>
                                 </div>
                             <?php } ?>
