@@ -44,7 +44,8 @@
         <div class="staim-topbar-inner">
             <div class="staim-topbar-contact">
                 <span><i class="fa fa-phone"></i><?php echo $iden['no_telp']; ?></span>
-                <span class="d-none d-md-inline"><i class="fa fa-map-marker"></i><?php echo $iden['alamat']; ?></span>
+                <?php $alamat_single = trim(preg_replace('/\s+/', ' ', strip_tags(str_replace(array('<br>', '<br/>', '<br />', "\r", "\n"), ', ', $iden['alamat'])))); ?>
+                <span class="d-none d-md-inline"><i class="fa fa-map-marker"></i><?php echo $alamat_single; ?></span>
             </div>
             <ul class="staim-topbar-links">
                 <?php
