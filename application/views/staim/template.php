@@ -10,14 +10,42 @@
     <meta name="author" content="STAIM">
     <meta http-equiv="Content-Language" content="id-ID">
     <link rel="canonical" href="<?php echo (isset($_SERVER['HTTPS']) ? 'https' : 'http') . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]"; ?>"/>
-    <?php if ($this->uri->segment(1)=='berita' AND $this->uri->segment(2)=='detail'){
-        $rows = $this->model_utama->view_where('berita',array('judul_seo' => $this->uri->segment(3)))->row_array();
-        echo '<meta property="og:title" content="'.$title.'" />
-              <meta property="og:type" content="article" />
-              <meta property="og:url" content="'.base_url().$this->uri->segment(3).'" />
-              <meta property="og:image" content="'.base_url().'asset/foto_berita/'.$rows['gambar'].'" />
-              <meta property="og:description" content="'.$description.'"/>';
-    } ?>
+    <?php
+    $iden_og = $this->model_utama->view('identitas')->row_array();
+    $logo_og = $this->model_utama->view('logo')->row_array();
+    $current_url = (isset($_SERVER['HTTPS']) ? 'https' : 'http') . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+    $og_img = !empty($logo_og['gambar']) ? base_url() . 'asset/logo/' . $logo_og['gambar'] : '';
+    $og_type = 'website';
+
+    if ($this->uri->segment(1) == 'berita' && $this->uri->segment(2) != '' && $this->uri->segment(2) != 'index') {
+        $slug = ($this->uri->segment(2) == 'detail' && $this->uri->segment(3) != '') ? $this->uri->segment(3) : $this->uri->segment(2);
+        $rows_og = $this->model_utama->view_where('berita', array('judul_seo' => $slug))->row_array();
+        if (!empty($rows_og)) {
+            $og_type = 'article';
+            if (!empty($rows_og['gambar'])) {
+                $og_img = base_url() . 'asset/foto_berita/' . $rows_og['gambar'];
+            }
+        }
+    } elseif ($this->uri->segment(1) == 'agenda' && $this->uri->segment(2) != '' && $this->uri->segment(2) != 'index') {
+        $slug = ($this->uri->segment(2) == 'detail' && $this->uri->segment(3) != '') ? $this->uri->segment(3) : $this->uri->segment(2);
+        $rows_og = $this->model_utama->view_where('agenda', array('tema_seo' => $slug))->row_array();
+        if (!empty($rows_og) && !empty($rows_og['gambar'])) {
+            $og_type = 'article';
+            $og_img = base_url() . 'asset/foto_agenda/' . $rows_og['gambar'];
+        }
+    }
+    ?>
+    <meta property="og:site_name" content="<?php echo htmlspecialchars($iden_og['nama_website'], ENT_QUOTES, 'UTF-8'); ?>" />
+    <meta property="og:title" content="<?php echo htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?>" />
+    <meta property="og:type" content="<?php echo $og_type; ?>" />
+    <meta property="og:url" content="<?php echo htmlspecialchars($current_url, ENT_QUOTES, 'UTF-8'); ?>" />
+    <meta property="og:description" content="<?php echo htmlspecialchars($description, ENT_QUOTES, 'UTF-8'); ?>" />
+    <?php if (!empty($og_img)) { ?>
+    <meta property="og:image" content="<?php echo $og_img; ?>" />
+    <meta property="og:image:secure_url" content="<?php echo str_replace('http://', 'https://', $og_img); ?>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="<?php echo $og_img; ?>" />
+    <?php } ?>
     <link rel="shortcut icon" href="<?php echo base_url(); ?>asset/images/<?php echo favicon(); ?>" />
 
     <link rel="stylesheet" href="<?php echo base_url(); ?>template/<?php echo template(); ?>/wp-megamenu/assets/css/wpmm.css" type="text/css" media="all" />
