@@ -17,10 +17,10 @@ jobs:
       - name: Sync files to IDwebhost
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: 103.30.147.90
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          server-dir: ./
           security: loose
           exclude: |
             **/.git*
