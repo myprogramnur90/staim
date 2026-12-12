@@ -133,8 +133,8 @@
                         <div class="staim-section-head">
                             <h2 class="staim-section-title"><?php echo !empty($menutengah['nama_kategori']) ? $menutengah['nama_kategori'] : 'Sorotan Kampus'; ?></h2>
                             <div class="d-flex align-items-center" style="gap:8px;">
-                                <div class="galeri-button button-prev galeri-prev" style="cursor:pointer;"></div>
-                                <div class="galeri-button button-next galeri-next" style="cursor:pointer;"></div>
+                                <button type="button" class="staim-nav-btn galeri-prev" aria-label="Sebelumnya"><i class="fa fa-chevron-left"></i></button>
+                                <button type="button" class="staim-nav-btn galeri-next" aria-label="Berikutnya"><i class="fa fa-chevron-right"></i></button>
                             </div>
                         </div>
                         <div class="swiper-container" id="galeri-slider">
