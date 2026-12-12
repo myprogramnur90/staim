@@ -352,9 +352,8 @@ class CI_Session_files_driver extends CI_Session_driver implements SessionHandle
 		$ts = time() - $maxlifetime;
 
 		$pattern = sprintf(
-			'/^%s[0-9a-f]{%d}$/',
-			preg_quote($this->_config['cookie_name'], '/'),
-			($this->_config['match_ip'] === TRUE ? 72 : 40)
+			'/^%s[0-9a-zA-Z,-]{22,256}$/',
+			preg_quote($this->_config['cookie_name'], '/')
 		);
 
 		while (($file = readdir($directory)) !== FALSE)
