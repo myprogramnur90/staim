@@ -64,11 +64,32 @@ class Model_app extends CI_model{
     }
 
     function umenu_akses($link,$id){
-        return $this->db->query("SELECT * FROM modul,users_modul WHERE modul.id_modul=users_modul.id_modul AND users_modul.id_session='$id' AND modul.link='$link'")->num_rows();
+        if (empty($id)) {
+            return 0;
+        }
+        $this->db->select('modul.id_modul');
+        $this->db->from('modul');
+        $this->db->join('users_modul', 'modul.id_modul = users_modul.id_modul');
+        $this->db->where('users_modul.id_session', $id);
+        $this->db->where('modul.link', $link);
+        return $this->db->get()->num_rows();
     }
 
     public function cek_login($username,$password,$table){
-        return $this->db->query("SELECT * FROM $table where username='".$this->db->escape_str($username)."' AND password='".$this->db->escape_str($password)."' AND blokir='N'");
+        $user = $this->db->get_where($table, array('username' => $username, 'blokir' => 'N'));
+        if ($user->num_rows() === 1) {
+            $row = $user->row_array();
+            if (password_verify($password, $row['password'])) {
+                return $user;
+            }
+            $legacy_hash = hash("sha512", md5($password));
+            if (hash_equals($row['password'], $legacy_hash)) {
+                $this->db->where('username', $username);
+                $this->db->update($table, array('password' => password_hash($password, PASSWORD_DEFAULT)));
+                return $this->db->get_where($table, array('username' => $username, 'blokir' => 'N'));
+            }
+        }
+        return $this->db->get_where($table, array('username' => NULL));
     }
 
     function grafik_kunjungan(){

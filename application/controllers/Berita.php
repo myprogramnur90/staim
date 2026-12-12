@@ -70,7 +70,10 @@ class Berita extends CI_Controller {
 			if ($cek->num_rows()<=0){
 				redirect('main');
 			}else{
-				if ($this->input->post() && (strtolower($this->input->post('secutity_code')) == strtolower($this->session->userdata('mycaptcha')))) {
+				$captcha_session = (string)$this->session->userdata('mycaptcha');
+				$captcha_input = (string)$this->input->post('secutity_code');
+				$this->session->unset_userdata('mycaptcha');
+				if ($this->input->post() && $captcha_session !== '' && hash_equals(strtolower($captcha_session), strtolower($captcha_input))) {
 					$data = array('id_berita'=>cetak($this->input->post('a')),
 		                            'nama_komentar'=>cetak($this->input->post('b')),
 		                            'url'=>cetak($this->input->post('c')),

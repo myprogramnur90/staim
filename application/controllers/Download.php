@@ -33,9 +33,14 @@ class Download extends CI_Controller {
 			$where = array('id_download' => $row['id_download']);
 			$this->model_utama->update('download', $dataa, $where);
 
-			$name = $this->uri->segment(3);
-			$data = file_get_contents("asset/files/".$name);
-			force_download($name, $data);
+			$name = basename($row['nama_file']);
+			$filepath = FCPATH . 'asset/files/' . $name;
+			if ($name !== '' && is_file($filepath)) {
+				$data = file_get_contents($filepath);
+				force_download($name, $data);
+			} else {
+				redirect('download');
+			}
 		}
 	}
 }

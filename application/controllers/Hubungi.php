@@ -31,7 +31,10 @@ class Hubungi extends CI_Controller {
 
 	function kirim(){
 		if (isset($_POST['submit'])){
-			if ($this->input->post() && (strtolower($this->input->post('security_code')) == strtolower($this->session->userdata('mycaptcha')))) {
+			$captcha_session = (string)$this->session->userdata('mycaptcha');
+			$captcha_input = (string)$this->input->post('security_code');
+			$this->session->unset_userdata('mycaptcha');
+			if ($this->input->post() && $captcha_session !== '' && hash_equals(strtolower($captcha_session), strtolower($captcha_input))) {
 				$data = array('nama'=>cetak($this->input->post('a')),
 	                            'email'=>cetak($this->input->post('b')),
 	                            'subjek'=>$_SERVER['REMOTE_ADDR'],

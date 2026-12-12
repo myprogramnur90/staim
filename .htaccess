@@ -1,4 +1,8 @@
 RewriteEngine On
+RewriteRule (^|/)\.git(/|$) - [F,L]
+<FilesMatch "\.(sql|log|ini|env|lock)$|^composer\.(json|lock)$">
+  Require all denied
+</FilesMatch>
 RewriteCond %{REQUEST_URI} ^/system.*
 RewriteRule ^(.*)$ index.php?/$1 [L]
 RewriteCond %{REQUEST_FILENAME} !-f

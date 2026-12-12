@@ -3,24 +3,30 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Administrator extends CI_Controller {
 	function index(){
 		if (isset($_POST['submit'])){
-            if ($this->input->post() && (strtolower($this->input->post('security_code')) == strtolower($this->session->userdata('mycaptcha')))) {
+            $captcha_session = (string)$this->session->userdata('mycaptcha');
+            $captcha_input = (string)$this->input->post('security_code');
+            $this->session->unset_userdata('mycaptcha');
+            if ($this->input->post() && $captcha_session !== '' && hash_equals(strtolower($captcha_session), strtolower($captcha_input))) {
                 $username = $this->input->post('a');
-    			$password = hash("sha512", md5($this->input->post('b')));
+    			$password = (string)$this->input->post('b');
     			$cek = $this->model_app->cek_login($username,$password,'users');
     		    $row = $cek->row_array();
     		    $total = $cek->num_rows();
     			if ($total > 0){
-    				$this->session->set_userdata('upload_image_file_manager',true);
+    				$this->session->sess_regenerate(TRUE);
+    				if ($row['level'] === 'admin') {
+    					$this->session->set_userdata('upload_image_file_manager',true);
+    				}
     				$this->session->set_userdata(array('username'=>$row['username'],
     								   'level'=>$row['level'],
                                        'id_session'=>$row['id_session']));
     				redirect($this->uri->segment(1).'/home');
     			}else{
-                    echo $this->session->set_flashdata('message', '<div class="alert alert-danger"><center>Username dan Password Salah!!</center></div>');
+                    $this->session->set_flashdata('message', '<div class="alert alert-danger"><center>Username dan Password Salah!!</center></div>');
     				redirect($this->uri->segment(1).'/index');
     			}
             }else{
-                echo $this->session->set_flashdata('message', '<div class="alert alert-danger"><center>Security Code salah!</center></div>');
+                $this->session->set_flashdata('message', '<div class="alert alert-danger"><center>Security Code salah!</center></div>');
                 redirect($this->uri->segment(1).'/index');
             }
 		}else{
@@ -51,29 +57,38 @@ class Administrator extends CI_Controller {
 
     function reset_password(){
         if (isset($_POST['submit'])){
-            $usr = $this->model_app->edit('users', array('id_session' => $this->input->post('id_session')));
+            $reset_token = (string)$this->input->post('id_session');
+            $usr = ($reset_token !== '') ? $this->model_app->edit('users', array('id_session' => $reset_token)) : $this->db->get_where('users', array('id_session' => NULL));
             if ($usr->num_rows()>=1){
-                if ($this->input->post('a')==$this->input->post('b')){
-                    $data = array('password'=>hash("sha512", md5($this->input->post('a'))));
-                    $where = array('id_session' => $this->input->post('id_session'));
-                    $this->model_app->update('users', $data, $where);
-
+                if ($this->input->post('a')==$this->input->post('b') && $this->input->post('a') !== ''){
                     $row = $usr->row_array();
-                    $this->session->set_userdata('upload_image_file_manager',true);
+                    $new_session_id = bin2hex(random_bytes(16));
+                    $data = array('password'=>password_hash((string)$this->input->post('a'), PASSWORD_DEFAULT),
+                                  'id_session'=>$new_session_id);
+                    $where = array('username' => $row['username']);
+                    $this->model_app->update('users', $data, $where);
+                    $this->model_app->update('users_modul', array('id_session' => $new_session_id), array('id_session' => $reset_token));
+
+                    $this->session->sess_regenerate(TRUE);
+                    if ($row['level'] === 'admin') {
+                        $this->session->set_userdata('upload_image_file_manager',true);
+                    }
                     $this->session->set_userdata(array('username'=>$row['username'],
                                        'level'=>$row['level'],
-                                       'id_session'=>$row['id_session']));
+                                       'id_session'=>$new_session_id));
                     redirect($this->uri->segment(1).'/home');
                 }else{
                     $data['title'] = 'Password Tidak sama!';
+                    $data['id_session'] = $reset_token;
                     $this->load->view('administrator/view_reset',$data);
                 }
             }else{
                 $data['title'] = 'Terjadi Kesalahan!';
+                $data['id_session'] = '';
                 $this->load->view('administrator/view_reset',$data);
             }
         }else{
-            $this->session->set_userdata(array('id_session'=>$this->uri->segment(3)));
+            $data['id_session'] = (string)$this->uri->segment(3);
             $data['title'] = 'Reset Password';
             $this->load->view('administrator/view_reset',$data);
         }
@@ -89,6 +104,10 @@ class Administrator extends CI_Controller {
             }else{
                 $iden = $this->model_app->edit('identitas', array('id_identitas' => 1))->row_array();
                 $usr = $this->model_app->edit('users', array('email' => $email))->row_array();
+                $reset_token = bin2hex(random_bytes(16));
+                $this->model_app->update('users', array('id_session' => $reset_token), array('username' => $usr['username']));
+                $this->model_app->update('users_modul', array('id_session' => $reset_token), array('id_session' => $usr['id_session']));
+                $usr['id_session'] = $reset_token;
                 $this->load->library('email');
 
                 $tgl = date("d-m-Y H:i:s");
@@ -133,6 +152,9 @@ class Administrator extends CI_Controller {
     }
 
 	function home(){
+        if (empty($this->session->username)) {
+            redirect($this->uri->segment(1).'/index');
+        }
         if ($this->session->level=='admin'){
 		  $this->template->load('administrator/template','administrator/view_home_admin');
         }else{
@@ -1265,7 +1287,7 @@ class Administrator extends CI_Controller {
         cek_session_akses('iklanatas',$this->session->id_session);
         if (isset($_POST['submit'])){
             $config['upload_path'] = 'asset/foto_iklanatas/';
-            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG|swf';
+            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
             $config['max_size'] = '3000'; // kb
             $this->load->library('upload', $config);
             $this->upload->do_upload('c');
@@ -1294,7 +1316,7 @@ class Administrator extends CI_Controller {
         $id = $this->uri->segment(3);
         if (isset($_POST['submit'])){
             $config['upload_path'] = 'asset/foto_iklanatas/';
-            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG|swf';
+            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
             $config['max_size'] = '3000'; // kb
             $this->load->library('upload', $config);
             $this->upload->do_upload('c');
@@ -1353,7 +1375,7 @@ class Administrator extends CI_Controller {
 		cek_session_akses('iklanhome',$this->session->id_session);
 		if (isset($_POST['submit'])){
     		$config['upload_path'] = 'asset/foto_iklantengah/';
-            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG|swf';
+            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
             $config['max_size'] = '3000'; // kb
             $this->load->library('upload', $config);
             $this->upload->do_upload('c');
@@ -1382,7 +1404,7 @@ class Administrator extends CI_Controller {
 		$id = $this->uri->segment(3);
 		if (isset($_POST['submit'])){
 			$config['upload_path'] = 'asset/foto_iklantengah/';
-            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG|swf';
+            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
             $config['max_size'] = '3000'; // kb
             $this->load->library('upload', $config);
             $this->upload->do_upload('c');
@@ -1441,7 +1463,7 @@ class Administrator extends CI_Controller {
         cek_session_akses('iklansidebar',$this->session->id_session);
         if (isset($_POST['submit'])){
             $config['upload_path'] = 'asset/foto_pasangiklan/';
-            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG|swf';
+            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
             $config['max_size'] = '3000'; // kb
             $this->load->library('upload', $config);
             $this->upload->do_upload('c');
@@ -1470,7 +1492,7 @@ class Administrator extends CI_Controller {
         $id = $this->uri->segment(3);
         if (isset($_POST['submit'])){
             $config['upload_path'] = 'asset/foto_pasangiklan/';
-            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG|swf';
+            $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
             $config['max_size'] = '3000'; // kb
             $this->load->library('upload', $config);
             $this->upload->do_upload('c');
@@ -2132,35 +2154,37 @@ class Administrator extends CI_Controller {
             $this->load->library('upload', $config);
             $this->upload->do_upload('f');
             $hasil=$this->upload->data();
+            $sess = bin2hex(random_bytes(16));
+            $password_hash = password_hash((string)$this->input->post('b'), PASSWORD_DEFAULT);
             if ($hasil['file_name']==''){
                     $data = array('username'=>$this->db->escape_str($this->input->post('a')),
-                                    'password'=>hash("sha512", md5($this->input->post('b'))),
+                                    'password'=>$password_hash,
                                     'nama_lengkap'=>$this->db->escape_str($this->input->post('c')),
                                     'email'=>$this->db->escape_str($this->input->post('d')),
                                     'no_telp'=>$this->db->escape_str($this->input->post('e')),
                                     'level'=>$this->db->escape_str($this->input->post('g')),
                                     'blokir'=>'N',
-                                    'id_session'=>md5($this->input->post('a')).'-'.date('YmdHis'));
+                                    'id_session'=>$sess);
             }else{
                     $data = array('username'=>$this->db->escape_str($this->input->post('a')),
-                                    'password'=>hash("sha512", md5($this->input->post('b'))),
+                                    'password'=>$password_hash,
                                     'nama_lengkap'=>$this->db->escape_str($this->input->post('c')),
                                     'email'=>$this->db->escape_str($this->input->post('d')),
                                     'no_telp'=>$this->db->escape_str($this->input->post('e')),
                                     'foto'=>$hasil['file_name'],
                                     'level'=>$this->db->escape_str($this->input->post('g')),
                                     'blokir'=>'N',
-                                    'id_session'=>md5($this->input->post('a')).'-'.date('YmdHis'));
+                                    'id_session'=>$sess);
             }
             $this->model_app->insert('users',$data);
 
-              $mod=count($this->input->post('modul'));
-              $modul=$this->input->post('modul');
-              $sess = md5($this->input->post('a')).'-'.date('YmdHis');
-              for($i=0;$i<$mod;$i++){
-                $datam = array('id_session'=>$sess,
-                              'id_modul'=>$modul[$i]);
-                $this->model_app->insert('users_modul',$datam);
+              $modul = $this->input->post('modul');
+              if (is_array($modul)) {
+                  for($i=0;$i<count($modul);$i++){
+                    $datam = array('id_session'=>$sess,
+                                  'id_modul'=>$modul[$i]);
+                    $this->model_app->insert('users_modul',$datam);
+                  }
               }
 
 			redirect($this->uri->segment(1).'/edit_manajemenuser/'.$this->input->post('a'));
@@ -2172,55 +2196,49 @@ class Administrator extends CI_Controller {
 	}
 
 	function edit_manajemenuser(){
+		if (empty($this->session->username)) {
+			redirect($this->uri->segment(1).'/index');
+		}
 		$id = $this->uri->segment(3);
 		if (isset($_POST['submit'])){
+			$target_id = $this->input->post('id');
+			if ($this->session->username != $target_id AND $this->session->level != 'admin') {
+				redirect($this->uri->segment(1).'/home');
+			}
 			$config['upload_path'] = 'asset/foto_user/';
             $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
             $config['max_size'] = '1000'; // kb
             $this->load->library('upload', $config);
             $this->upload->do_upload('f');
             $hasil=$this->upload->data();
-            if ($hasil['file_name']=='' AND $this->input->post('b') ==''){
-                    $data = array('username'=>$this->db->escape_str($this->input->post('a')),
-                                    'nama_lengkap'=>$this->db->escape_str($this->input->post('c')),
-                                    'email'=>$this->db->escape_str($this->input->post('d')),
-                                    'no_telp'=>$this->db->escape_str($this->input->post('e')),
-                                    'blokir'=>$this->db->escape_str($this->input->post('h')));
-            }elseif ($hasil['file_name']!='' AND $this->input->post('b') ==''){
-                    $data = array('username'=>$this->db->escape_str($this->input->post('a')),
-                                    'nama_lengkap'=>$this->db->escape_str($this->input->post('c')),
-                                    'email'=>$this->db->escape_str($this->input->post('d')),
-                                    'no_telp'=>$this->db->escape_str($this->input->post('e')),
-                                    'foto'=>$hasil['file_name'],
-                                    'blokir'=>$this->db->escape_str($this->input->post('h')));
-            }elseif ($hasil['file_name']=='' AND $this->input->post('b') !=''){
-                    $data = array('username'=>$this->db->escape_str($this->input->post('a')),
-                                    'password'=>hash("sha512", md5($this->input->post('b'))),
-                                    'nama_lengkap'=>$this->db->escape_str($this->input->post('c')),
-                                    'email'=>$this->db->escape_str($this->input->post('d')),
-                                    'no_telp'=>$this->db->escape_str($this->input->post('e')),
-                                    'blokir'=>$this->db->escape_str($this->input->post('h')));
-            }elseif ($hasil['file_name']!='' AND $this->input->post('b') !=''){
-                    $data = array('username'=>$this->db->escape_str($this->input->post('a')),
-                                    'password'=>hash("sha512", md5($this->input->post('b'))),
-                                    'nama_lengkap'=>$this->db->escape_str($this->input->post('c')),
-                                    'email'=>$this->db->escape_str($this->input->post('d')),
-                                    'no_telp'=>$this->db->escape_str($this->input->post('e')),
-                                    'foto'=>$hasil['file_name'],
-                                    'blokir'=>$this->db->escape_str($this->input->post('h')));
+            $data = array('nama_lengkap'=>$this->db->escape_str($this->input->post('c')),
+                            'email'=>$this->db->escape_str($this->input->post('d')),
+                            'no_telp'=>$this->db->escape_str($this->input->post('e')));
+            if ($this->session->level == 'admin') {
+                $data['username'] = $this->db->escape_str($this->input->post('a'));
+                $data['blokir'] = $this->db->escape_str($this->input->post('h'));
             }
-            $where = array('username' => $this->input->post('id'));
+            if ($hasil['file_name'] != '') {
+                $data['foto'] = $hasil['file_name'];
+            }
+            if ($this->input->post('b') != '') {
+                $data['password'] = password_hash((string)$this->input->post('b'), PASSWORD_DEFAULT);
+            }
+            $where = array('username' => $target_id);
             $this->model_app->update('users', $data, $where);
 
-              $mod=count($this->input->post('modul'));
-              $modul=$this->input->post('modul');
-              for($i=0;$i<$mod;$i++){
-                $datam = array('id_session'=>$this->input->post('ids'),
-                              'id_modul'=>$modul[$i]);
-                $this->model_app->insert('users_modul',$datam);
+            if ($this->session->level == 'admin') {
+              $modul = $this->input->post('modul');
+              if (is_array($modul)) {
+                  for($i=0;$i<count($modul);$i++){
+                    $datam = array('id_session'=>$this->input->post('ids'),
+                                  'id_modul'=>$modul[$i]);
+                    $this->model_app->insert('users_modul',$datam);
+                  }
               }
+            }
 
-			redirect($this->uri->segment(1).'/edit_manajemenuser/'.$this->input->post('id'));
+			redirect($this->uri->segment(1).'/edit_manajemenuser/'.$target_id);
 		}else{
             if ($this->session->username==$this->uri->segment(3) OR $this->session->level=='admin'){
                 $proses = $this->model_app->edit('users', array('username' => $id))->row_array();

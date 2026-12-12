@@ -20,7 +20,7 @@ include('/../../index.php');
 ob_end_clean();
 $CI =& get_instance();
 $CI->load->driver('session');
-if(@$_SESSION['upload_image_file_manager'] == TRUE){
+if(@$_SESSION['upload_image_file_manager'] == TRUE && !empty($_SESSION['username']) && @$_SESSION['level'] === 'admin'){
 	$codeigniterAuth = false;
 } else {
 	$codeigniterAuth = true;
@@ -94,7 +94,7 @@ $_CONFIG = array(
         )
     ),
 
-    'deniedExts' => "exe com msi bat cgi pl php phps phtml php3 php4 php5 php6 py pyc pyo pcgi pcgi3 pcgi4 pcgi5 pchi6",
+    'deniedExts' => "exe com msi bat cgi pl php phps phtml php3 php4 php5 php6 php7 php8 pht phar py pyc pyo pcgi pcgi3 pcgi4 pcgi5 pchi6 shtml htm html svg xml xhtml htaccess",
 
 
 // MISC SETTINGS

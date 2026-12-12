@@ -45,7 +45,7 @@
           </div>
           <div class="form-group has-feedback">
             <input type="password" class="form-control" name='b' placeholder="Ulangi sekali lagi" onkeyup="nospaces(this)" required>
-            <input type="hidden" name='id_session' value='<?php echo $this->session->id_session; ?>'>
+            <input type="hidden" name='id_session' value='<?php echo html_escape(isset($id_session) ? $id_session : ''); ?>'>
             <span class="glyphicon glyphicon-lock form-control-feedback"></span>
           </div>
           <div class="row">

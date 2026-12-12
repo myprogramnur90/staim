@@ -70,20 +70,28 @@ class Model_utama extends CI_model{
     }
 
     function cari_berita($kata){
-        $pisah_kata = explode(" ",$kata);
-        $jml_katakan = (integer)count($pisah_kata);
-        $jml_kata = $jml_katakan-1;
-        $cari = "SELECT * FROM berita a join users b on a.username=b.username
-                    join kategori c on a.id_kategori=c.id_kategori
-                       WHERE a.status='Y' AND";
-            for ($i=0; $i<=$jml_kata; $i++){
-              $cari .= " a.judul LIKE '%".$pisah_kata[$i]."%'";
-                if ($i < $jml_kata ){
-                    $cari .= " OR "; 
-                } 
+        $pisah_kata = array_filter(explode(" ", trim((string)$kata)), 'strlen');
+        $this->db->select('a.*, b.*, c.*');
+        $this->db->from('berita a');
+        $this->db->join('users b', 'a.username = b.username');
+        $this->db->join('kategori c', 'a.id_kategori = c.id_kategori');
+        $this->db->where('a.status', 'Y');
+        if (!empty($pisah_kata)) {
+            $this->db->group_start();
+            $first = TRUE;
+            foreach ($pisah_kata as $k) {
+                if ($first) {
+                    $this->db->like('a.judul', $k);
+                    $first = FALSE;
+                } else {
+                    $this->db->or_like('a.judul', $k);
+                }
             }
-        $cari .= " ORDER BY a.id_berita DESC LIMIT 15";
-        return $this->db->query($cari);
+            $this->db->group_end();
+        }
+        $this->db->order_by('a.id_berita', 'DESC');
+        $this->db->limit(15);
+        return $this->db->get();
     }
 
     public function insert($table,$data){

@@ -27,9 +27,17 @@ class Kontributor extends CI_Controller {
 
 	function pendaftaran(){
 		if (isset($_POST['submit'])){
+			$captcha_session = (string)$this->session->userdata('mycaptcha');
+			$captcha_input = (string)$this->input->post('secutity_code');
+			$this->session->unset_userdata('mycaptcha');
+			if ($captcha_session === '' || !hash_equals(strtolower($captcha_session), strtolower($captcha_input))) {
+				$this->session->set_flashdata('message', '<div class="alert alert-danger">Security Code yang anda masukkan salah!</div>');
+				redirect('kontributor');
+			}
+
 			$cek = $this->model_app->view_where('users',array('username'=>cetak($this->input->post('a'))));
 			if ($cek->num_rows()>0){
-				echo $this->session->set_flashdata('message', '<div class="alert alert-danger">Maaf, Username '.cetak($this->input->post('a')).' tidak tersedia !</div>');
+				$this->session->set_flashdata('message', '<div class="alert alert-danger">Maaf, Username '.cetak($this->input->post('a')).' tidak tersedia !</div>');
 				redirect('kontributor');
 			}else{
 				$config['upload_path'] = 'asset/foto_user/';
@@ -38,37 +46,36 @@ class Kontributor extends CI_Controller {
 	            $this->load->library('upload', $config);
 	            $this->upload->do_upload('f');
 	            $hasil=$this->upload->data();
-	            if ($this->input->post() && (strtolower($this->input->post('secutity_code')) == strtolower($this->session->userdata('mycaptcha')))) {
+	            $new_session_id = bin2hex(random_bytes(16));
+	            $password_hash = password_hash((string)$this->input->post('b'), PASSWORD_DEFAULT);
 		            if ($hasil['file_name']==''){
 		                    $data = array('username'=>cetak($this->input->post('a')),
-		                                    'password'=>hash("sha512", md5(cetak($this->input->post('b')))),
+		                                    'password'=>$password_hash,
 		                                    'nama_lengkap'=>cetak($this->input->post('c')),
 		                                    'email'=>cetak($this->input->post('d')),
 		                                    'no_telp'=>cetak($this->input->post('e')),
 		                                    'level'=>'kontributor',
 		                                    'blokir'=>'N',
-		                                    'id_session'=>md5(cetak($this->input->post('a'))).'-'.date('YmdHis'));
+		                                    'id_session'=>$new_session_id);
 		            }else{
 		                    $data = array('username'=>cetak($this->input->post('a')),
-		                                    'password'=>hash("sha512", md5(cetak($this->input->post('b')))),
+		                                    'password'=>$password_hash,
 		                                    'nama_lengkap'=>cetak($this->input->post('c')),
 		                                    'email'=>cetak($this->input->post('d')),
 		                                    'no_telp'=>cetak($this->input->post('e')),
 		                                    'foto'=>$hasil['file_name'],
 		                                    'level'=>'kontributor',
 		                                    'blokir'=>'N',
-		                                    'id_session'=>md5(cetak($this->input->post('a'))).'-'.date('YmdHis'));
+		                                    'id_session'=>$new_session_id);
 		            }
 
 		            $this->model_app->insert('users',$data);
-		            $datam = array('id_session'=>md5(cetak($this->input->post('a'))).'-'.date('YmdHis'),
+		            $datam = array('id_session'=>$new_session_id,
 		                           'id_modul'=>18);
 		            $this->model_app->insert('users_modul',$datam);
-		            $this->session->set_userdata('upload_image_file_manager',true);
 					$this->session->set_userdata(array('username'=>cetak($this->input->post('a')),
 									   'level'=>'kontributor',
-	                                   'id_session'=>md5(cetak($this->input->post('a'))).'-'.date('YmdHis')));
-				}
+	                                   'id_session'=>$new_session_id));
 				redirect('administrator/home');
 			}
 		}
