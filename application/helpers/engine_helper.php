@@ -1,7 +1,8 @@
 <?php 
     function cek_session_akses($link,$id){
     	$ci = & get_instance();
-    	if (empty($ci->session->userdata('username')) || empty($id)) {
+    	$sess_user = $ci->session->userdata('username');
+    	if (empty($sess_user) || empty($id)) {
     		redirect(base_url().'administrator/index');
     	}
     	$ci->db->select('modul.id_modul');
@@ -62,4 +63,52 @@
         if ($session != 'admin'){
             redirect(base_url());
         }
+    }
+
+    if (!function_exists('hash_equals')) {
+        function hash_equals($known_string, $user_string) {
+            if (!is_string($known_string) || !is_string($user_string)) {
+                return false;
+            }
+            $len = strlen($known_string);
+            if ($len !== strlen($user_string)) {
+                return false;
+            }
+            $status = 0;
+            for ($i = 0; $i < $len; $i++) {
+                $status |= ord($known_string[$i]) ^ ord($user_string[$i]);
+            }
+            return $status === 0;
+        }
+    }
+
+    if (!function_exists('random_bytes')) {
+        function random_bytes($length) {
+            if (function_exists('openssl_random_pseudo_bytes')) {
+                $bytes = openssl_random_pseudo_bytes($length, $strong);
+                if ($bytes !== false && $strong === true) {
+                    return $bytes;
+                }
+            }
+            $bytes = '';
+            for ($i = 0; $i < $length; $i++) {
+                $bytes .= chr(mt_rand(0, 255));
+            }
+            return $bytes;
+        }
+    }
+
+    function secure_password_hash($password) {
+        if (function_exists('password_hash')) {
+            return password_hash($password, PASSWORD_DEFAULT);
+        }
+        $salt = substr(strtr(base64_encode(random_bytes(16)), '+', '.'), 0, 22);
+        return crypt($password, '$2y$10$' . $salt);
+    }
+
+    function secure_password_verify($password, $hash) {
+        if (function_exists('password_verify')) {
+            return password_verify($password, $hash);
+        }
+        return hash_equals($hash, crypt($password, $hash));
     }

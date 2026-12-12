@@ -63,7 +63,7 @@ class Administrator extends CI_Controller {
                 if ($this->input->post('a')==$this->input->post('b') && $this->input->post('a') !== ''){
                     $row = $usr->row_array();
                     $new_session_id = bin2hex(random_bytes(16));
-                    $data = array('password'=>password_hash((string)$this->input->post('a'), PASSWORD_DEFAULT),
+                    $data = array('password'=>secure_password_hash((string)$this->input->post('a')),
                                   'id_session'=>$new_session_id);
                     $where = array('username' => $row['username']);
                     $this->model_app->update('users', $data, $where);
@@ -152,7 +152,8 @@ class Administrator extends CI_Controller {
     }
 
 	function home(){
-        if (empty($this->session->username)) {
+        $sess_user = $this->session->userdata('username');
+        if (empty($sess_user)) {
             redirect($this->uri->segment(1).'/index');
         }
         if ($this->session->level=='admin'){
@@ -2155,7 +2156,7 @@ class Administrator extends CI_Controller {
             $this->upload->do_upload('f');
             $hasil=$this->upload->data();
             $sess = bin2hex(random_bytes(16));
-            $password_hash = password_hash((string)$this->input->post('b'), PASSWORD_DEFAULT);
+            $password_hash = secure_password_hash((string)$this->input->post('b'));
             if ($hasil['file_name']==''){
                     $data = array('username'=>$this->db->escape_str($this->input->post('a')),
                                     'password'=>$password_hash,
@@ -2196,7 +2197,8 @@ class Administrator extends CI_Controller {
 	}
 
 	function edit_manajemenuser(){
-		if (empty($this->session->username)) {
+		$sess_user = $this->session->userdata('username');
+		if (empty($sess_user)) {
 			redirect($this->uri->segment(1).'/index');
 		}
 		$id = $this->uri->segment(3);
@@ -2222,7 +2224,7 @@ class Administrator extends CI_Controller {
                 $data['foto'] = $hasil['file_name'];
             }
             if ($this->input->post('b') != '') {
-                $data['password'] = password_hash((string)$this->input->post('b'), PASSWORD_DEFAULT);
+                $data['password'] = secure_password_hash((string)$this->input->post('b'));
             }
             $where = array('username' => $target_id);
             $this->model_app->update('users', $data, $where);

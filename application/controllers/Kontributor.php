@@ -47,7 +47,7 @@ class Kontributor extends CI_Controller {
 	            $this->upload->do_upload('f');
 	            $hasil=$this->upload->data();
 	            $new_session_id = bin2hex(random_bytes(16));
-	            $password_hash = password_hash((string)$this->input->post('b'), PASSWORD_DEFAULT);
+	            $password_hash = secure_password_hash((string)$this->input->post('b'));
 		            if ($hasil['file_name']==''){
 		                    $data = array('username'=>cetak($this->input->post('a')),
 		                                    'password'=>$password_hash,

@@ -79,13 +79,13 @@ class Model_app extends CI_model{
         $user = $this->db->get_where($table, array('username' => $username, 'blokir' => 'N'));
         if ($user->num_rows() === 1) {
             $row = $user->row_array();
-            if (password_verify($password, $row['password'])) {
+            if (secure_password_verify($password, $row['password'])) {
                 return $user;
             }
             $legacy_hash = hash("sha512", md5($password));
             if (hash_equals($row['password'], $legacy_hash)) {
                 $this->db->where('username', $username);
-                $this->db->update($table, array('password' => password_hash($password, PASSWORD_DEFAULT)));
+                $this->db->update($table, array('password' => secure_password_hash($password)));
                 return $this->db->get_where($table, array('username' => $username, 'blokir' => 'N'));
             }
         }
