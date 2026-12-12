@@ -1,0 +1,701 @@
+/* =========================================================
+   STAIM Modern University Template Stylesheet
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  --staim-navy: #0b2447;
+  --staim-navy-mid: #14366b;
+  --staim-teal: #0f766e;
+  --staim-gold: #d97706;
+  --staim-gold-light: #fef3c7;
+  --staim-bg: #f4f7fb;
+  --staim-surface: #ffffff;
+  --staim-text: #1e293b;
+  --staim-muted: #64748b;
+  --staim-border: #e2e8f0;
+  --staim-radius: 14px;
+  --staim-shadow: 0 10px 30px -10px rgba(11, 36, 71, 0.12);
+  --staim-shadow-hover: 0 18px 36px -12px rgba(11, 36, 71, 0.2);
+}
+
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--staim-bg) !important;
+  color: var(--staim-text);
+  line-height: 1.65;
+  padding-top: 0 !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.site-title, .section-title, .post-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  color: var(--staim-navy);
+}
+
+a {
+  transition: all 0.22s ease;
+}
+
+/* ---------- Top Utility Bar ---------- */
+.staim-topbar {
+  background: var(--staim-navy);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.staim-topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.staim-topbar-contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.staim-topbar-contact i {
+  color: #fbbf24;
+  margin-right: 5px;
+}
+
+.staim-topbar-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.staim-topbar-links a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.staim-topbar-links a:hover {
+  color: #fbbf24;
+}
+
+/* ---------- Brand Header ---------- */
+.staim-brand-header {
+  background: var(--staim-surface);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--staim-border);
+}
+
+.staim-brand-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.staim-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.staim-brand-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.staim-brand-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--staim-navy);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.staim-brand-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--staim-teal);
+}
+
+.staim-search-form {
+  display: flex;
+  align-items: center;
+  background: var(--staim-bg);
+  border: 1px solid var(--staim-border);
+  border-radius: 999px;
+  padding: 4px 6px 4px 16px;
+  min-width: 260px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.staim-search-form:focus-within {
+  border-color: var(--staim-navy-mid);
+  box-shadow: 0 0 0 3px rgba(20, 54, 107, 0.1);
+}
+
+.staim-search-form input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13.5px;
+  width: 100%;
+  color: var(--staim-text);
+}
+
+.staim-search-form button {
+  background: var(--staim-navy);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.staim-search-form button:hover {
+  background: var(--staim-teal);
+}
+
+/* ---------- Sticky Navigation ---------- */
+.staim-navbar {
+  background: linear-gradient(90deg, var(--staim-navy) 0%, var(--staim-navy-mid) 100%) !important;
+  box-shadow: 0 4px 20px rgba(11, 36, 71, 0.14);
+  padding: 0 !important;
+  position: sticky !important;
+  top: 0;
+  z-index: 1020;
+}
+
+.staim-navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: 700;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.staim-navbar .wp-megamenu > li > a {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  padding: 15px 14px !important;
+  letter-spacing: 0.01em;
+}
+
+.staim-navbar .wp-megamenu > li > a:hover,
+.staim-navbar .wp-megamenu > li:hover > a {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fbbf24 !important;
+}
+
+.staim-navbar .wp-megamenu-sub-menu {
+  border-radius: 0 0 12px 12px !important;
+  box-shadow: 0 16px 32px rgba(11, 36, 71, 0.18) !important;
+  border: 1px solid var(--staim-border) !important;
+  overflow: hidden;
+}
+
+/* ---------- Main Container & Cards ---------- */
+.staim-main {
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+
+.staim-card {
+  background: var(--staim-surface);
+  border-radius: var(--staim-radius);
+  border: 1px solid var(--staim-border);
+  box-shadow: var(--staim-shadow);
+  padding: 22px;
+  height: 100%;
+}
+
+.staim-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--staim-bg);
+}
+
+.staim-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--staim-navy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.staim-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--staim-gold) 0%, var(--staim-teal) 100%);
+}
+
+.staim-more-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--staim-teal);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.staim-more-link:hover {
+  color: var(--staim-navy);
+  text-decoration: none;
+}
+
+/* ---------- Hero Slider ---------- */
+.staim-hero-slider {
+  border-radius: var(--staim-radius);
+  overflow: hidden;
+  box-shadow: var(--staim-shadow);
+  position: relative;
+  height: 410px;
+  background: var(--staim-navy);
+}
+
+.staim-hero-slide {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  display: block;
+}
+
+.staim-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+}
+
+.staim-hero-slide:hover .staim-hero-bg {
+  transform: scale(1.03);
+}
+
+.staim-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 36, 71, 0.08) 0%, rgba(11, 36, 71, 0.88) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  color: #fff;
+}
+
+.staim-hero-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--staim-gold);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.staim-hero-title {
+  color: #fff !important;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.32;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.staim-hero-slider .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.6);
+  opacity: 1;
+}
+
+.staim-hero-slider .swiper-pagination-bullet-active {
+  background: #fbbf24;
+  width: 22px;
+  border-radius: 6px;
+}
+
+/* ---------- Pengumuman List ---------- */
+.staim-announce-item {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--staim-bg);
+  margin-bottom: 10px;
+  text-decoration: none;
+  border-left: 3px solid var(--staim-teal);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.staim-announce-item:last-child {
+  margin-bottom: 0;
+}
+
+.staim-announce-item:hover {
+  background: #e8f1fb;
+  transform: translateX(3px);
+  text-decoration: none;
+}
+
+.staim-announce-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--staim-navy);
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.staim-announce-date {
+  font-size: 11.5px;
+  color: var(--staim-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ---------- Quick Access Strip ---------- */
+.staim-quick-strip {
+  margin-top: 24px;
+}
+
+.staim-quick-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--staim-surface);
+  border: 1px solid var(--staim-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--staim-navy);
+  font-weight: 700;
+  font-size: 13.5px;
+  box-shadow: 0 4px 14px rgba(11, 36, 71, 0.05);
+}
+
+.staim-quick-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--staim-shadow-hover);
+  border-color: var(--staim-teal);
+  color: var(--staim-teal);
+  text-decoration: none;
+}
+
+.staim-quick-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--staim-navy) 0%, var(--staim-teal) 100%);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ---------- News Cards ---------- */
+.staim-news-item {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--staim-border);
+  text-decoration: none;
+  align-items: center;
+}
+
+.staim-news-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.staim-news-thumb {
+  width: 96px;
+  height: 70px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  background-color: #e2e8f0;
+}
+
+.staim-news-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--staim-navy);
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.staim-news-item:hover .staim-news-title {
+  color: var(--staim-teal);
+}
+
+.staim-news-meta {
+  font-size: 12px;
+  color: var(--staim-muted);
+}
+
+/* ---------- Download List ---------- */
+.staim-download-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--staim-bg);
+  margin-bottom: 9px;
+  text-decoration: none;
+  color: var(--staim-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.staim-download-item:hover {
+  background: var(--staim-gold-light);
+  color: var(--staim-navy);
+  text-decoration: none;
+}
+
+.staim-download-item i {
+  color: var(--staim-gold);
+  font-size: 16px;
+}
+
+/* ---------- Category Highlight Carousel ---------- */
+.staim-cat-slide {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--staim-surface);
+  border: 1px solid var(--staim-border);
+  display: block;
+  text-decoration: none;
+}
+
+.staim-cat-slide img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+}
+
+.staim-cat-slide-title {
+  padding: 12px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--staim-navy);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ---------- Video & Gallery ---------- */
+.staim-video-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--staim-border);
+  background: #000;
+}
+
+.staim-gallery-card {
+  display: block;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 165px;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(11, 36, 71, 0.1);
+}
+
+.staim-gallery-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.35s ease;
+}
+
+.staim-gallery-card:hover .staim-gallery-bg {
+  transform: scale(1.06);
+}
+
+.staim-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(11, 36, 71, 0.88) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+}
+
+.staim-gallery-overlay h4 {
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ---------- Agenda Section ---------- */
+.staim-agenda-section {
+  background: linear-gradient(180deg, #e9eff8 0%, #f4f7fb 100%);
+  padding: 44px 0;
+  border-top: 1px solid var(--staim-border);
+}
+
+.staim-agenda-card {
+  background: var(--staim-surface);
+  border-radius: var(--staim-radius);
+  overflow: hidden;
+  border: 1px solid var(--staim-border);
+  box-shadow: var(--staim-shadow);
+  display: block;
+  text-decoration: none;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.staim-agenda-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--staim-shadow-hover);
+  text-decoration: none;
+}
+
+.staim-agenda-img {
+  height: 150px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--staim-navy-mid);
+}
+
+.staim-agenda-body {
+  padding: 16px;
+}
+
+.staim-agenda-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--staim-teal);
+  background: #ccfbf1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.staim-agenda-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--staim-navy);
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+
+.staim-agenda-date {
+  font-size: 12px;
+  color: var(--staim-muted);
+}
+
+/* ---------- Footer ---------- */
+.staim-footer {
+  background: linear-gradient(135deg, #071933 0%, var(--staim-navy) 100%);
+  color: rgba(255, 255, 255, 0.85);
+  padding-top: 48px;
+}
+
+.staim-footer h4 {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.staim-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.staim-footer-links li {
+  margin-bottom: 8px;
+}
+
+.staim-footer-links a {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.staim-footer-links a:hover {
+  color: #fbbf24;
+  padding-left: 4px;
+}
+
+.staim-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  margin-right: 8px;
+  text-decoration: none;
+}
+
+.staim-social-btn:hover {
+  background: var(--staim-gold);
+  color: #fff;
+}
+
+.staim-footer-bottom {
+  margin-top: 36px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 767px) {
+  .staim-hero-slider, .staim-hero-slide {
+    height: 290px;
+  }
+  .staim-hero-title {
+    font-size: 17px;
+  }
+  .staim-brand-title {
+    font-size: 16px;
+  }
+  .staim-search-form {
+    width: 100%;
+  }
+}
