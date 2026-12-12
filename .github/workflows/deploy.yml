@@ -27,4 +27,5 @@ jobs:
             **/.git/**
             **/.github/**
             application/config/database.php
+            asset/**
             lokomediaseo_universitas.sql
