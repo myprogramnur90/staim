@@ -1,27 +1,29 @@
 jQuery(document).ready(function($) {
 	var title = new Array();
 		link = new Array();
-	$(".highlight-image").each(function(index, el) {
-		title.push($(el).attr('data-title'));
-		link.push($(el).prev().attr('href'));
+	$(".staim-hero-slide").each(function(index, el) {
+		title.push($(el).find('.staim-hero-title').text().trim());
+		link.push($(el).attr('href') || '#');
 	});
+	if (title.length === 0) {
+		$(".highlight-image").each(function(index, el) {
+			title.push($(el).attr('data-title') || '');
+			link.push($(el).prev().attr('href') || '#');
+		});
+	}
 	$('#close.close').click(function(){
 		$(this).parents('.ccp').addClass('down');
 		$(this).remove();
 	});
-	// console.log(title); 
 	var highlight = new Swiper('#highlight-slider', {
-		direction: 'vertical',
 		autoplay: {
 			delay: 5000
 		},
 	  	pagination: {
 		    el: '.highlight-pagination',
-		    renderBullet: function (index, className) {
-	      		return '<span data-index="'+(index)+'" class="' + className + '"><a href="'+link[index]+'">' + title[index] + '</a></span>';
-	    	},
+		    clickable: true,
 	  	},
-	  	slidesPerView: 'auto',
+	  	slidesPerView: 1,
 	});
 	$('.swiper-pagination-bullet').mouseover(function(event) {
 		var indexe = $(this).attr('data-index');

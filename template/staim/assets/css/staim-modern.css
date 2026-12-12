@@ -333,15 +333,35 @@ a {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
+.staim-hero-slider .highlight-pagination {
+  position: absolute;
+  bottom: 14px !important;
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 10;
+  background: transparent !important;
+  height: auto !important;
+}
+
 .staim-hero-slider .swiper-pagination-bullet {
-  background: rgba(255, 255, 255, 0.6);
+  width: 10px !important;
+  height: 10px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.55) !important;
   opacity: 1;
+  border-radius: 999px !important;
+  flex: none !important;
 }
 
 .staim-hero-slider .swiper-pagination-bullet-active {
-  background: #fbbf24;
-  width: 22px;
-  border-radius: 6px;
+  background: #fbbf24 !important;
+  width: 26px !important;
+  border-radius: 6px !important;
 }
 
 /* ---------- Pengumuman List ---------- */
