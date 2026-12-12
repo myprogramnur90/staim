@@ -24,7 +24,7 @@
         <a href="#"><b>ADMIN</b> Login</a>
       </div><!-- /.login-logo -->
       <div class="login-box-body">
-        <p class="login-box-msg">Silahkan Login Pada Form dibawah ini</p>
+        <p class="login-box-msg">ayo login</p>
         <?php 
             echo $this->session->flashdata('message');
             echo form_open($this->uri->segment(1).'/index'); 
