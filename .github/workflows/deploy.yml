@@ -22,6 +22,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ./
           security: loose
+          timeout: 60000
           exclude: |
             **/.git*
             **/.git/**
