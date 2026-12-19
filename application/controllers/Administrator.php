@@ -381,23 +381,11 @@ class Administrator extends CI_Controller {
 		cek_session_akses('listberita',$this->session->id_session);
 		if (isset($_POST['submit'])){
 			$config['upload_path'] = 'asset/foto_berita/';
-	        $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
+	        $config['allowed_types'] = 'gif|jpg|jpeg|png|JPG|JPEG';
 	        $config['max_size'] = '3000'; // kb
 	        $this->load->library('upload', $config);
-	        $this->upload->do_upload('k');
-	        $hasil=$this->upload->data();
-            
-            $config['source_image'] = 'asset/foto_berita/'.$hasil['file_name'];
-            $config['wm_text'] = '';
-            $config['wm_type'] = 'text';
-            $config['wm_font_path'] = './system/fonts/texb.ttf';
-            $config['wm_font_size'] = '26';
-            $config['wm_font_color'] = 'ffffff';
-            $config['wm_vrt_alignment'] = 'middle';
-            $config['wm_hor_alignment'] = 'center';
-            $config['wm_padding'] = '20';
-            $this->load->library('image_lib',$config);
-            $this->image_lib->watermark();
+	        $uploaded = $this->upload->do_upload('k');
+	        $hasil = $uploaded ? $this->upload->data() : array('file_name' => '');
 
             if ($this->session->level == 'kontributor'){ $status = 'N'; }else{ $status = 'Y'; }
             if ($this->input->post('j')!=''){
@@ -406,43 +394,25 @@ class Administrator extends CI_Controller {
             }else{
                 $tag = '';
             }
-            if ($hasil['file_name']==''){
-                    $data = array('id_kategori'=>$this->db->escape_str($this->input->post('a')),
-                                    'username'=>$this->session->username,
-                                    'judul'=>$this->db->escape_str($this->input->post('b')),
-                                    'sub_judul'=>$this->db->escape_str($this->input->post('c')),
-                                    'youtube'=>$this->db->escape_str($this->input->post('d')),
-                                    'judul_seo'=>seo_title($this->input->post('b')),
-                                    'headline'=>$this->db->escape_str($this->input->post('e')),
-                                    'aktif'=>$this->db->escape_str($this->input->post('f')),
-                                    'utama'=>$this->db->escape_str($this->input->post('g')),
-                                    'isi_berita'=>$this->input->post('h'),
-                                    'keterangan_gambar'=>$this->input->post('i'),
-                                    'hari'=>hari_ini(date('w')),
-                                    'tanggal'=>date('Y-m-d'),
-                                    'jam'=>date('H:i:s'),
-                                    'dibaca'=>'0',
-                                    'tag'=>$tag,
-                                    'status'=>$status);
-            }else{
-                    $data = array('id_kategori'=>$this->db->escape_str($this->input->post('a')),
-                                    'username'=>$this->session->username,
-                                    'judul'=>$this->db->escape_str($this->input->post('b')),
-                                    'sub_judul'=>$this->db->escape_str($this->input->post('c')),
-                                    'youtube'=>$this->db->escape_str($this->input->post('d')),
-                                    'judul_seo'=>seo_title($this->input->post('b')),
-                                    'headline'=>$this->db->escape_str($this->input->post('e')),
-                                    'aktif'=>$this->db->escape_str($this->input->post('f')),
-                                    'utama'=>$this->db->escape_str($this->input->post('g')),
-                                    'isi_berita'=>$this->input->post('h'),
-                                    'keterangan_gambar'=>$this->input->post('i'),
-                                    'hari'=>hari_ini(date('w')),
-                                    'tanggal'=>date('Y-m-d'),
-                                    'jam'=>date('H:i:s'),
-                                    'gambar'=>$hasil['file_name'],
-                                    'dibaca'=>'0',
-                                    'tag'=>$tag,
-                                    'status'=>$status);
+            $data = array('id_kategori'=>$this->db->escape_str($this->input->post('a')),
+                            'username'=>$this->session->username,
+                            'judul'=>$this->db->escape_str($this->input->post('b')),
+                            'sub_judul'=>$this->db->escape_str($this->input->post('c')),
+                            'youtube'=>$this->db->escape_str($this->input->post('d')),
+                            'judul_seo'=>seo_title($this->input->post('b')),
+                            'headline'=>$this->db->escape_str($this->input->post('e')),
+                            'aktif'=>$this->db->escape_str($this->input->post('f')),
+                            'utama'=>$this->db->escape_str($this->input->post('g')),
+                            'isi_berita'=>$this->input->post('h'),
+                            'keterangan_gambar'=>$this->input->post('i'),
+                            'hari'=>hari_ini(date('w')),
+                            'tanggal'=>date('Y-m-d'),
+                            'jam'=>date('H:i:s'),
+                            'dibaca'=>'0',
+                            'tag'=>$tag,
+                            'status'=>$status);
+            if ($uploaded && $hasil['file_name'] != ''){
+                $data['gambar'] = $hasil['file_name'];
             }
             $this->model_app->insert('berita',$data);
 			redirect($this->uri->segment(1).'/listberita');
@@ -458,23 +428,11 @@ class Administrator extends CI_Controller {
 		$id = $this->uri->segment(3);
 		if (isset($_POST['submit'])){
 			$config['upload_path'] = 'asset/foto_berita/';
-	        $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
+	        $config['allowed_types'] = 'gif|jpg|jpeg|png|JPG|JPEG';
 	        $config['max_size'] = '3000'; // kb
 	        $this->load->library('upload', $config);
-	        $this->upload->do_upload('k');
-	        $hasil=$this->upload->data();
-
-            $config['source_image'] = 'asset/foto_berita/'.$hasil['file_name'];
-            $config['wm_text'] = '';
-            $config['wm_type'] = 'text';
-            $config['wm_font_path'] = './system/fonts/texb.ttf';
-            $config['wm_font_size'] = '26';
-            $config['wm_font_color'] = 'ffffff';
-            $config['wm_vrt_alignment'] = 'middle';
-            $config['wm_hor_alignment'] = 'center';
-            $config['wm_padding'] = '20';
-            $this->load->library('image_lib',$config);
-            $this->image_lib->watermark();
+	        $uploaded = $this->upload->do_upload('k');
+	        $hasil = $uploaded ? $this->upload->data() : array('file_name' => '');
 
             if ($this->session->level == 'kontributor'){ $status = 'N'; }else{ $status = 'Y'; }
             if ($this->input->post('j')!=''){
@@ -483,43 +441,25 @@ class Administrator extends CI_Controller {
             }else{
                 $tag = '';
             }
-            if ($hasil['file_name']==''){
-                    $data = array('id_kategori'=>$this->db->escape_str($this->input->post('a')),
-                                    'username'=>$this->session->username,
-                                    'judul'=>$this->db->escape_str($this->input->post('b')),
-                                    'sub_judul'=>$this->db->escape_str($this->input->post('c')),
-                                    'youtube'=>$this->db->escape_str($this->input->post('d')),
-                                    'judul_seo'=>seo_title($this->input->post('b')),
-                                    'headline'=>$this->db->escape_str($this->input->post('e')),
-                                    'aktif'=>$this->db->escape_str($this->input->post('f')),
-                                    'utama'=>$this->db->escape_str($this->input->post('g')),
-                                    'isi_berita'=>$this->input->post('h'),
-                                    'keterangan_gambar'=>$this->input->post('i'),
-                                    'hari'=>hari_ini(date('w')),
-                                    'tanggal'=>date('Y-m-d'),
-                                    'jam'=>date('H:i:s'),
-                                    'dibaca'=>'0',
-                                    'tag'=>$tag,
-                                    'status'=>$status);
-            }else{
-                    $data = array('id_kategori'=>$this->db->escape_str($this->input->post('a')),
-                                    'username'=>$this->session->username,
-                                    'judul'=>$this->db->escape_str($this->input->post('b')),
-                                    'sub_judul'=>$this->db->escape_str($this->input->post('c')),
-                                    'youtube'=>$this->db->escape_str($this->input->post('d')),
-                                    'judul_seo'=>seo_title($this->input->post('b')),
-                                    'headline'=>$this->db->escape_str($this->input->post('e')),
-                                    'aktif'=>$this->db->escape_str($this->input->post('f')),
-                                    'utama'=>$this->db->escape_str($this->input->post('g')),
-                                    'isi_berita'=>$this->input->post('h'),
-                                    'keterangan_gambar'=>$this->input->post('i'),
-                                    'hari'=>hari_ini(date('w')),
-                                    'tanggal'=>date('Y-m-d'),
-                                    'jam'=>date('H:i:s'),
-                                    'gambar'=>$hasil['file_name'],
-                                    'dibaca'=>'0',
-                                    'tag'=>$tag,
-                                    'status'=>$status);
+            $data = array('id_kategori'=>$this->db->escape_str($this->input->post('a')),
+                            'username'=>$this->session->username,
+                            'judul'=>$this->db->escape_str($this->input->post('b')),
+                            'sub_judul'=>$this->db->escape_str($this->input->post('c')),
+                            'youtube'=>$this->db->escape_str($this->input->post('d')),
+                            'judul_seo'=>seo_title($this->input->post('b')),
+                            'headline'=>$this->db->escape_str($this->input->post('e')),
+                            'aktif'=>$this->db->escape_str($this->input->post('f')),
+                            'utama'=>$this->db->escape_str($this->input->post('g')),
+                            'isi_berita'=>$this->input->post('h'),
+                            'keterangan_gambar'=>$this->input->post('i'),
+                            'hari'=>hari_ini(date('w')),
+                            'tanggal'=>date('Y-m-d'),
+                            'jam'=>date('H:i:s'),
+                            'dibaca'=>'0',
+                            'tag'=>$tag,
+                            'status'=>$status);
+            if ($uploaded && $hasil['file_name'] != ''){
+                $data['gambar'] = $hasil['file_name'];
             }
             $where = array('id_berita' => $this->input->post('id'));
 			$this->model_app->update('berita', $data, $where);
